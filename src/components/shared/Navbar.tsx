@@ -1,15 +1,16 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import {
-  LayoutDashboard, Bot, TrendingUp, ScrollText, LogOut
+  LayoutDashboard, Bot, TrendingUp, ScrollText, LogOut, LineChart
 } from 'lucide-react'
 import { signOut } from '../../lib/auth'
 import { useAuth } from '../../lib/AuthContext'
 
 const navLinks = [
-  { to: '/dashboard',  label: 'Dashboard',  icon: LayoutDashboard },
-  { to: '/robots',     label: 'Robôs',       icon: Bot             },
-  { to: '/invest',     label: 'Investir',    icon: TrendingUp      },
-  { to: '/history',    label: 'Histórico',   icon: ScrollText      },
+  { to: '/dashboard',  label: 'Dashboard',   icon: LayoutDashboard },
+  { to: '/robots',     label: 'Robôs',        icon: Bot             },
+  { to: '/invest',     label: 'Investir',     icon: TrendingUp      },
+  { to: '/earnings',   label: 'Rendimentos',  icon: LineChart       },
+  { to: '/history',    label: 'Extrato',      icon: ScrollText      },
 ]
 
 export default function Navbar() {

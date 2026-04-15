@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/AuthContext'
-import Login      from './pages/Login'
-import Register   from './pages/Register'
-import Dashboard  from './pages/Dashboard'
-import Robots     from './pages/Robots'
-import Invest     from './pages/Invest'
-import History    from './pages/History'
+import Login           from './pages/Login'
+import Register        from './pages/Register'
+import Dashboard       from './pages/Dashboard'
+import Robots          from './pages/Robots'
+import Invest          from './pages/Invest'
+import History         from './pages/History'
+import EarningsHistory from './pages/EarningsHistory'
 import Spinner    from './components/shared/Spinner'
 import type { ReactNode } from 'react'
 
@@ -42,6 +43,7 @@ function AppRoutes() {
       <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
       <Route path="/robots"    element={<PrivateRoute><Robots /></PrivateRoute>} />
       <Route path="/invest"    element={<PrivateRoute><Invest /></PrivateRoute>} />
+      <Route path="/earnings"  element={<PrivateRoute><EarningsHistory /></PrivateRoute>} />
       <Route path="/history"   element={<PrivateRoute><History /></PrivateRoute>} />
       <Route path="*"          element={<Navigate to="/" replace />} />
     </Routes>

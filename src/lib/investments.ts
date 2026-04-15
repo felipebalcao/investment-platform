@@ -81,6 +81,31 @@ export async function fetchTransactions(userId: string, limit = 50): Promise<Tra
   return data ?? []
 }
 
+// ─── Histórico de rendimentos horários ───────────────────────────────────────
+
+export async function fetchEarningsHistory(userId: string, limit = 200) {
+  const { data, error } = await supabase
+    .from('daily_profits')
+    .select(`
+      id,
+      data_referencia,
+      hora_referencia,
+      percentual_aplicado,
+      valor_rendimento,
+      created_at,
+      investment:investments (
+        valor_investido,
+        robot:robots ( nome )
+      )
+    `)
+    .eq('user_id', userId)
+    .order('data_referencia', { ascending: false })
+    .order('hora_referencia', { ascending: false })
+    .limit(limit)
+  if (error) throw new Error(error.message)
+  return data ?? []
+}
+
 // ─── Disparar rendimentos manualmente (dev/admin) ─────────────────────────────
 
 export async function triggerDailyProfits() {
